@@ -41,7 +41,7 @@
                             $headerModels = \FriendsOfBotble\ProductSizeGuide\Models\SizeGuideHeader::query()
                                 ->whereIn('slug', $sizeGuide->table_headers)
                                 ->get()
-                                ->pluck('name', 'slug');
+                                ->mapWithKeys(fn ($header) => [$header->slug => $header->name]);
                         @endphp
                         <div class="table-responsive">
                             <table class="{{ $tableCssClasses }}" style="border-color: {{ $borderColor }}; border-radius: {{ $borderRadius }}px; overflow: hidden; font-size: {{ $fontSize }}px;">

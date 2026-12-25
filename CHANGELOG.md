@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.3] - 2026-12-25
+
+### Fixed
+- The settings form shows the stored display mode; saving no longer turns a popup back to inline
+- Removing every column and row empties the table
+- A column added after a row was removed puts its cells in the right row
+- A size guide header can be saved without changing its slug
+- A draft size guide no longer shows on products, and stays selected on what it is assigned to
+- Unknown size guide ids are ignored, and deleting a product, category or brand removes its assignment
+- Translated headers show on product pages
+- Nothing runs while the ecommerce plugin is off
+
+### Security
+- Descriptions are cleaned when saved and when shown
+- Color settings accept only valid `rgb()` and `hsl()` values
+
+### Added
+- "Preview" and "Please add at least one column first." in 41 languages
+
 ## [1.0.0] - 2025-01-15
 
 ### Added

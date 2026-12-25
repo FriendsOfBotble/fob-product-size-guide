@@ -34,6 +34,13 @@ class ProductSizeGuideServiceProvider extends ServiceProvider
 
         $this->app->register(HookServiceProvider::class);
 
+        // Not in booted(): language-advanced has set up its models by then.
+        if (defined('LANGUAGE_MODULE_SCREEN_NAME') && defined('LANGUAGE_ADVANCED_MODULE_SCREEN_NAME')) {
+            LanguageAdvancedManager::registerModule(SizeGuideHeader::class, [
+                'name',
+            ]);
+        }
+
         DashboardMenu::beforeRetrieving(function (): void {
             DashboardMenu::make()
                 ->registerItem([
@@ -77,12 +84,6 @@ class ProductSizeGuideServiceProvider extends ServiceProvider
         $this->app->booted(function (): void {
             $this->app->make(ThemeSupport::class)
                 ->registerToastNotification();
-
-            if (defined('LANGUAGE_ADVANCED_MODULE_SCREEN_NAME')) {
-                LanguageAdvancedManager::registerModule(SizeGuideHeader::class, [
-                    'name',
-                ]);
-            }
         });
     }
 }
