@@ -38,6 +38,8 @@ return [
         'select_header' => 'Odaberite zaglavlje stupca',
         'no_columns' => 'Još nema stupaca. Kliknite "Dodaj stupac" za početak.',
         'no_rows' => 'Još nema redaka. Kliknite "Dodaj redak" za dodavanje podataka.',
+        'preview' => 'Pregled',
+        'add_first_column' => 'Najprije dodajte barem jedan stupac.',
     ],
 
     'headers' => [

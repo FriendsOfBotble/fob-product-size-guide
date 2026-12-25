@@ -38,6 +38,8 @@ return [
         'select_header' => '选择列表头',
         'no_columns' => '暂时没有列。点击“新增列”开始。',
         'no_rows' => '暂时没有行。点击“新增行”添加数据。',
+        'preview' => '预览',
+        'add_first_column' => '请先添加至少一列。',
     ],
 
     'headers' => [

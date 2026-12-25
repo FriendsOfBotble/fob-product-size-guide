@@ -38,6 +38,8 @@ return [
         'select_header' => 'Válasszon oszlopfejlécet',
         'no_columns' => 'Még nincs oszlop. Kezdéshez kattintson az "Oszlop hozzáadása" gombra.',
         'no_rows' => 'Még nincs sor. Adatok felvételéhez kattintson a "Sor hozzáadása" gombra.',
+        'preview' => 'Előnézet',
+        'add_first_column' => 'Először adjon hozzá legalább egy oszlopot.',
     ],
 
     'headers' => [

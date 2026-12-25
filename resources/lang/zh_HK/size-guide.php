@@ -38,6 +38,8 @@ return [
         'select_header' => '選擇欄標題',
         'no_columns' => '暫時沒有欄位。按「新增欄」開始。',
         'no_rows' => '暫時沒有列。按「新增列」以加入資料。',
+        'preview' => '預覽',
+        'add_first_column' => '請先新增至少一欄。',
     ],
 
     'headers' => [

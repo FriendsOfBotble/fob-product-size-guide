@@ -27,9 +27,11 @@ class HookServiceProvider extends ServiceProvider
                     'product_size_guide_metabox',
                     trans('plugins/fob-product-size-guide::size-guide.metabox.title'),
                     function () use ($object, $sizeGuideService) {
+                        $assignedId = $sizeGuideService->getAssignedSizeGuideId($object->getKey(), 'product');
+
                         return view('plugins/fob-product-size-guide::metaboxes.size-guide-metabox', [
-                            'sizeGuides' => $sizeGuideService->getAllSizeGuides(),
-                            'selectedSizeGuideId' => $sizeGuideService->getAssignedSizeGuideId($object->getKey(), 'product'),
+                            'sizeGuides' => $sizeGuideService->getAllSizeGuides($assignedId),
+                            'selectedSizeGuideId' => $assignedId,
                             'helpText' => trans('plugins/fob-product-size-guide::size-guide.metabox.help_text', ['type' => 'product']),
                         ]);
                     },
@@ -63,9 +65,11 @@ class HookServiceProvider extends ServiceProvider
                     'category_size_guide_metabox',
                     trans('plugins/fob-product-size-guide::size-guide.metabox.title'),
                     function () use ($object, $sizeGuideService) {
+                        $assignedId = $sizeGuideService->getAssignedSizeGuideId($object->getKey(), 'category');
+
                         return view('plugins/fob-product-size-guide::metaboxes.size-guide-metabox', [
-                            'sizeGuides' => $sizeGuideService->getAllSizeGuides(),
-                            'selectedSizeGuideId' => $sizeGuideService->getAssignedSizeGuideId($object->getKey(), 'category'),
+                            'sizeGuides' => $sizeGuideService->getAllSizeGuides($assignedId),
+                            'selectedSizeGuideId' => $assignedId,
                             'helpText' => trans('plugins/fob-product-size-guide::size-guide.metabox.help_text_category'),
                         ]);
                     },
@@ -99,9 +103,11 @@ class HookServiceProvider extends ServiceProvider
                     'brand_size_guide_metabox',
                     trans('plugins/fob-product-size-guide::size-guide.metabox.title'),
                     function () use ($object, $sizeGuideService) {
+                        $assignedId = $sizeGuideService->getAssignedSizeGuideId($object->getKey(), 'brand');
+
                         return view('plugins/fob-product-size-guide::metaboxes.size-guide-metabox', [
-                            'sizeGuides' => $sizeGuideService->getAllSizeGuides(),
-                            'selectedSizeGuideId' => $sizeGuideService->getAssignedSizeGuideId($object->getKey(), 'brand'),
+                            'sizeGuides' => $sizeGuideService->getAllSizeGuides($assignedId),
+                            'selectedSizeGuideId' => $assignedId,
                             'helpText' => trans('plugins/fob-product-size-guide::size-guide.metabox.help_text_brand'),
                         ]);
                     },
@@ -126,6 +132,16 @@ class HookServiceProvider extends ServiceProvider
                 $sizeGuideService->assignSizeGuide($sizeGuideId, $object->getKey(), 'brand');
             }
         }, 30, 3);
+
+        foreach ([
+            Product::class => 'product',
+            ProductCategory::class => 'category',
+            Brand::class => 'brand',
+        ] as $model => $referenceType) {
+            $model::deleted(function ($object) use ($referenceType): void {
+                app(SizeGuideService::class)->removeAssignments($object->getKey(), $referenceType);
+            });
+        }
 
         add_filter(ECOMMERCE_PRODUCT_DETAIL_EXTRA_HTML, function ($html, $product) {
             if ($product instanceof Product) {

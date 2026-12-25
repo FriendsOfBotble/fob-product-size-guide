@@ -38,6 +38,8 @@ return [
         'select_header' => 'Chọn tiêu đề cột',
         'no_columns' => 'Chưa có cột nào. Nhấn "Thêm cột" để bắt đầu.',
         'no_rows' => 'Chưa có hàng nào. Nhấn "Thêm hàng" để thêm dữ liệu.',
+        'preview' => 'Xem trước',
+        'add_first_column' => 'Vui lòng thêm ít nhất một cột trước.',
     ],
 
     'headers' => [

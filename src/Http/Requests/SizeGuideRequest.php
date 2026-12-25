@@ -8,6 +8,17 @@ use Illuminate\Validation\Rule;
 
 class SizeGuideRequest extends Request
 {
+    protected function prepareForValidation(): void
+    {
+        // An empty table posts neither field, which would keep the old columns and rows.
+        if ($this->has('table_builder')) {
+            $this->merge([
+                'table_headers' => $this->input('table_headers') ?: [],
+                'table_rows' => $this->input('table_rows') ?: [],
+            ]);
+        }
+    }
+
     public function rules(): array
     {
         return [

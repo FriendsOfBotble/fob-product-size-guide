@@ -38,6 +38,8 @@ return [
         'select_header' => 'Pilih header lajur',
         'no_columns' => 'Belum ada lajur. Klik "Tambah lajur" untuk mulakan.',
         'no_rows' => 'Belum ada baris. Klik "Tambah baris" untuk tambah data.',
+        'preview' => 'Pratonton',
+        'add_first_column' => 'Sila tambah sekurang-kurangnya satu lajur dahulu.',
     ],
 
     'headers' => [

@@ -40,6 +40,7 @@
                         @php
                             $headerModels = \FriendsOfBotble\ProductSizeGuide\Models\SizeGuideHeader::query()
                                 ->whereIn('slug', $sizeGuide->table_headers)
+                                ->get()
                                 ->pluck('name', 'slug');
                         @endphp
                         <div class="table-responsive">

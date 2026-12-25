@@ -188,7 +188,7 @@
             $('.table-row-item').each(function () {
                 const $row = $(this);
                 const currentCellCount = $row.find('.table-cell-item').length;
-                const rowIndex = $row.data('row-index');
+                const rowIndex = $row.attr('data-row-index');
 
                 if (currentCellCount < columnCount) {
                     for (let i = currentCellCount; i < columnCount; i++) {

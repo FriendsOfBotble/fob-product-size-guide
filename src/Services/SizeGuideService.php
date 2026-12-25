@@ -2,6 +2,7 @@
 
 namespace FriendsOfBotble\ProductSizeGuide\Services;
 
+use Botble\Base\Enums\BaseStatusEnum;
 use Botble\Ecommerce\Models\Product;
 use FriendsOfBotble\ProductSizeGuide\Models\SizeGuide;
 use FriendsOfBotble\ProductSizeGuide\Models\SizeGuideRelation;
@@ -10,48 +11,38 @@ class SizeGuideService
 {
     public function getSizeGuideForProduct(Product $product): ?SizeGuide
     {
-        $relation = SizeGuideRelation::query()
-            ->where('reference_type', 'product')
-            ->where('reference_id', $product->getKey())
+        if ($sizeGuide = $this->getPublishedSizeGuide($product->getKey(), 'product')) {
+            return $sizeGuide;
+        }
+
+        foreach ($product->categories as $category) {
+            if ($sizeGuide = $this->getPublishedSizeGuide($category->getKey(), 'category')) {
+                return $sizeGuide;
+            }
+        }
+
+        return $product->brand_id ? $this->getPublishedSizeGuide($product->brand_id, 'brand') : null;
+    }
+
+    protected function getPublishedSizeGuide(int|string $referenceId, string $referenceType): ?SizeGuide
+    {
+        return SizeGuide::query()
+            ->where('status', BaseStatusEnum::PUBLISHED)
+            ->whereHas('relations', function ($query) use ($referenceId, $referenceType): void {
+                $query
+                    ->where('reference_type', $referenceType)
+                    ->where('reference_id', $referenceId);
+            })
             ->first();
-
-        if ($relation) {
-            return $relation->sizeGuide;
-        }
-
-        if ($product->categories->isNotEmpty()) {
-            foreach ($product->categories as $category) {
-                $relation = SizeGuideRelation::query()
-                    ->where('reference_type', 'category')
-                    ->where('reference_id', $category->getKey())
-                    ->first();
-
-                if ($relation) {
-                    return $relation->sizeGuide;
-                }
-            }
-        }
-
-        if ($product->brand_id) {
-            $relation = SizeGuideRelation::query()
-                ->where('reference_type', 'brand')
-                ->where('reference_id', $product->brand_id)
-                ->first();
-
-            if ($relation) {
-                return $relation->sizeGuide;
-            }
-        }
-
-        return null;
     }
 
     public function assignSizeGuide(int|string|null $sizeGuideId, int|string $referenceId, string $referenceType): void
     {
-        SizeGuideRelation::query()
-            ->where('reference_type', $referenceType)
-            ->where('reference_id', $referenceId)
-            ->delete();
+        if ($sizeGuideId && ! SizeGuide::query()->whereKey($sizeGuideId)->exists()) {
+            return;
+        }
+
+        $this->removeAssignments($referenceId, $referenceType);
 
         if ($sizeGuideId) {
             SizeGuideRelation::query()->create([
@@ -60,6 +51,14 @@ class SizeGuideService
                 'reference_type' => $referenceType,
             ]);
         }
+    }
+
+    public function removeAssignments(int|string $referenceId, string $referenceType): void
+    {
+        SizeGuideRelation::query()
+            ->where('reference_type', $referenceType)
+            ->where('reference_id', $referenceId)
+            ->delete();
     }
 
     public function getAssignedSizeGuideId(int|string|null $referenceId, string $referenceType): int|string|null
@@ -76,10 +75,17 @@ class SizeGuideService
         return $relation?->size_guide_id;
     }
 
-    public function getAllSizeGuides(): array
+    /**
+     * The published size guides, and the assigned one even if it is a draft: saving the form would drop it.
+     */
+    public function getAllSizeGuides(int|string|null $assignedId = null): array
     {
         return SizeGuide::query()
-            ->where('status', 'published')
+            ->where(function ($query) use ($assignedId): void {
+                $query
+                    ->where('status', BaseStatusEnum::PUBLISHED)
+                    ->when($assignedId, fn ($query) => $query->orWhere('id', $assignedId));
+            })
             ->orderBy('order')
             ->orderBy('name')
             ->pluck('name', 'id')

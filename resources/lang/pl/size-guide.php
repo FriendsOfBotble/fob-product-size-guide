@@ -38,6 +38,8 @@ return [
         'select_header' => 'Wybierz nagłówek kolumny',
         'no_columns' => 'Brak kolumn. Kliknij „Dodaj kolumnę”, aby rozpocząć.',
         'no_rows' => 'Brak wierszy. Kliknij „Dodaj wiersz”, aby dodać dane.',
+        'preview' => 'Podgląd',
+        'add_first_column' => 'Najpierw dodaj co najmniej jedną kolumnę.',
     ],
 
     'headers' => [

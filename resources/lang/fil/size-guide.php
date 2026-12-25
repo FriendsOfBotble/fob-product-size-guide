@@ -38,6 +38,8 @@ return [
         'select_header' => 'Piliin ang pamagat ng kolum',
         'no_columns' => 'Wala pang mga kolum. I-click ang "Magdagdag ng Kolum" upang magsimula.',
         'no_rows' => 'Wala pang mga hanay. I-click ang "Magdagdag ng Hanay" upang magdagdag ng data.',
+        'preview' => 'Preview',
+        'add_first_column' => 'Magdagdag muna ng kahit isang kolum.',
     ],
 
     'headers' => [

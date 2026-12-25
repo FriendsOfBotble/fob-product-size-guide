@@ -12,7 +12,7 @@ class SizeGuideHeaderRequest extends Request
     {
         return [
             'name' => ['required', 'string', 'max:250'],
-            'slug' => ['required', 'string', 'max:120', Rule::unique('fob_size_guide_headers', 'slug')->ignore($this->route('size-guide-header'))],
+            'slug' => ['required', 'string', 'max:120', Rule::unique('fob_size_guide_headers', 'slug')->ignore($this->route('size_guide_header'))],
             'category' => ['required', 'string', Rule::in(['general', 'size', 'measurement', 'unit'])],
             'status' => [Rule::in(BaseStatusEnum::values())],
             'order' => ['nullable', 'integer', 'min:0'],

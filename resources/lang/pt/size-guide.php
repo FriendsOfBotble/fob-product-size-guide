@@ -38,6 +38,8 @@ return [
         'select_header' => 'Selecionar cabeçalho da coluna',
         'no_columns' => 'Ainda não há colunas. Clique em "Adicionar coluna" para começar.',
         'no_rows' => 'Ainda não há linhas. Clique em "Adicionar linha" para adicionar dados.',
+        'preview' => 'Pré-visualização',
+        'add_first_column' => 'Adicione primeiro pelo menos uma coluna.',
     ],
 
     'headers' => [

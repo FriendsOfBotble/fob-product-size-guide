@@ -32,6 +32,8 @@
     <label class="form-label">{{ trans('plugins/fob-product-size-guide::size-guide.form.table_builder') }}</label>
     <div class="form-text mb-3">{{ trans('plugins/fob-product-size-guide::size-guide.form.table_builder_helper') }}</div>
 
+    <input type="hidden" name="table_builder" value="1">
+
     <div class="card">
         <div class="card-body">
             <div id="size-guide-table-builder" data-builder-config="{{ json_encode($builderData) }}">

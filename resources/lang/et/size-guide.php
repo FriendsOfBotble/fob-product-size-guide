@@ -38,6 +38,8 @@ return [
         'select_header' => 'Vali veeru pealkiri',
         'no_columns' => 'Veerge pole veel lisatud. Alustamiseks klõpsa "Lisa veerg".',
         'no_rows' => 'Ridu pole veel lisatud. Andmete lisamiseks klõpsa "Lisa rida".',
+        'preview' => 'Eelvaade',
+        'add_first_column' => 'Lisa esmalt vähemalt üks veerg.',
     ],
 
     'headers' => [

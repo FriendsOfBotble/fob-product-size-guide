@@ -38,6 +38,8 @@ return [
         'select_header' => 'Seleziona l\'intestazione della colonna',
         'no_columns' => 'Non ci sono ancora colonne. Fai clic su "Aggiungi colonna" per iniziare.',
         'no_rows' => 'Non ci sono ancora righe. Fai clic su "Aggiungi riga" per aggiungere dati.',
+        'preview' => 'Anteprima',
+        'add_first_column' => 'Aggiungi prima almeno una colonna.',
     ],
 
     'headers' => [

@@ -38,6 +38,8 @@ return [
         'select_header' => 'Valitse sarakkeen otsikko',
         'no_columns' => 'Sarakkeita ei vielä ole. Aloita painamalla "Lisää sarake".',
         'no_rows' => 'Rivejä ei vielä ole. Lisää rivejä painamalla "Lisää rivi".',
+        'preview' => 'Esikatselu',
+        'add_first_column' => 'Lisää ensin vähintään yksi sarake.',
     ],
 
     'headers' => [

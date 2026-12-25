@@ -38,6 +38,8 @@ return [
         'select_header' => 'Sütun başlığı seçin',
         'no_columns' => 'Henüz sütun yok. Başlamak için "Sütun ekle"ye tıklayın.',
         'no_rows' => 'Henüz satır yok. Veri eklemek için "Satır ekle"ye tıklayın.',
+        'preview' => 'Önizleme',
+        'add_first_column' => 'Lütfen önce en az bir sütun ekleyin.',
     ],
 
     'headers' => [

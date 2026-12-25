@@ -38,6 +38,8 @@ return [
         'select_header' => 'Vyberte záhlaví sloupce',
         'no_columns' => 'Zatím žádné sloupce. Klikněte na "Přidat sloupec" pro začátek.',
         'no_rows' => 'Zatím žádné řádky. Klikněte na "Přidat řádek" pro přidání dat.',
+        'preview' => 'Náhled',
+        'add_first_column' => 'Nejprve přidejte alespoň jeden sloupec.',
     ],
 
     'headers' => [

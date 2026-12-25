@@ -38,6 +38,8 @@ return [
         'select_header' => 'Pasirinkite stulpelio antraštę',
         'no_columns' => 'Kol kas nėra stulpelių. Spustelėkite „Pridėti stulpelį“, kad pradėtumėte.',
         'no_rows' => 'Kol kas nėra eilučių. Spustelėkite „Pridėti eilutę“, kad pridėtumėte duomenų.',
+        'preview' => 'Peržiūra',
+        'add_first_column' => 'Pirmiausia pridėkite bent vieną stulpelį.',
     ],
 
     'headers' => [

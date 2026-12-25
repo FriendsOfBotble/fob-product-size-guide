@@ -38,6 +38,8 @@ return [
         'select_header' => 'Pilih judul kolom',
         'no_columns' => 'Belum ada kolom. Klik "Tambah kolom" untuk memulai.',
         'no_rows' => 'Belum ada baris. Klik "Tambah baris" untuk menambahkan data.',
+        'preview' => 'Pratinjau',
+        'add_first_column' => 'Tambahkan setidaknya satu kolom terlebih dahulu.',
     ],
 
     'headers' => [

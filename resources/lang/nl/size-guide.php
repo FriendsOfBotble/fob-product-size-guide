@@ -38,6 +38,8 @@ return [
         'select_header' => 'Selecteer kolomkop',
         'no_columns' => 'Nog geen kolommen. Klik op "Kolom toevoegen" om te starten.',
         'no_rows' => 'Nog geen rijen. Klik op "Rij toevoegen" om gegevens toe te voegen.',
+        'preview' => 'Voorbeeld',
+        'add_first_column' => 'Voeg eerst minstens één kolom toe.',
     ],
 
     'headers' => [

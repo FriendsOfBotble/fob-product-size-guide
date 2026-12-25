@@ -38,6 +38,8 @@ return [
         'select_header' => 'Spaltenüberschrift auswählen',
         'no_columns' => 'Noch keine Spalten. Klicken Sie auf "Spalte hinzufügen", um zu starten.',
         'no_rows' => 'Noch keine Zeilen. Klicken Sie auf "Zeile hinzufügen", um Daten hinzuzufügen.',
+        'preview' => 'Vorschau',
+        'add_first_column' => 'Bitte fügen Sie zuerst mindestens eine Spalte hinzu.',
     ],
 
     'headers' => [

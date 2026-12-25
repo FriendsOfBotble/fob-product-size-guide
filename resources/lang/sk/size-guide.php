@@ -38,6 +38,8 @@ return [
         'select_header' => 'Vyberte záhlavie stĺpca',
         'no_columns' => 'Zatiaľ žiadne stĺpce. Kliknite na "Pridať stĺpec" pre začatie.',
         'no_rows' => 'Zatiaľ žiadne riadky. Kliknite na "Pridať riadok" pre pridanie údajov.',
+        'preview' => 'Náhľad',
+        'add_first_column' => 'Najprv pridajte aspoň jeden stĺpec.',
     ],
 
     'headers' => [

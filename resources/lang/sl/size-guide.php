@@ -38,6 +38,8 @@ return [
         'select_header' => 'Izberite glavo stolpca',
         'no_columns' => 'Za zdaj ni stolpcev. Kliknite »Dodaj stolpec«, da začnete.',
         'no_rows' => 'Za zdaj ni vrstic. Kliknite »Dodaj vrstico«, da dodate podatke.',
+        'preview' => 'Predogled',
+        'add_first_column' => 'Najprej dodajte vsaj en stolpec.',
     ],
 
     'headers' => [

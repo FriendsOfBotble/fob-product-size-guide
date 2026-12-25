@@ -38,6 +38,8 @@ return [
         'select_header' => 'Izvēlieties kolonnas virsrakstu',
         'no_columns' => 'Vēl nav kolonnu. Noklikšķiniet uz "Pievienot kolonnu", lai sāktu.',
         'no_rows' => 'Vēl nav rindu. Noklikšķiniet uz "Pievienot rindu", lai pievienotu datus.',
+        'preview' => 'Priekšskatījums',
+        'add_first_column' => 'Vispirms pievienojiet vismaz vienu kolonnu.',
     ],
 
     'headers' => [

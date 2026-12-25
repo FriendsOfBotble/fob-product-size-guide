@@ -32,7 +32,7 @@ class ProductSizeGuideSettingForm extends SettingForm
                     'popup' => trans('plugins/fob-product-size-guide::size-guide.settings.display_mode_popup'),
                     'conditional' => trans('plugins/fob-product-size-guide::size-guide.settings.display_mode_conditional'),
                 ],
-                'value' => $displayMode,
+                'selected' => $displayMode,
                 'help_block' => [
                     'text' => trans('plugins/fob-product-size-guide::size-guide.settings.display_mode_help'),
                 ],

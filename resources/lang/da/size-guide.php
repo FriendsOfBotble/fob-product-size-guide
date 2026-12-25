@@ -38,6 +38,8 @@ return [
         'select_header' => 'Vælg kolonneoverskrift',
         'no_columns' => 'Ingen kolonner endnu. Klik "Tilføj kolonne" for at starte.',
         'no_rows' => 'Ingen rækker endnu. Klik "Tilføj række" for at tilføje data.',
+        'preview' => 'Forhåndsvisning',
+        'add_first_column' => 'Tilføj mindst én kolonne først.',
     ],
 
     'headers' => [

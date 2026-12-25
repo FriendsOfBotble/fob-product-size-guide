@@ -38,6 +38,8 @@ return [
         'select_header' => 'Selectați antetul coloanei',
         'no_columns' => 'Nu există încă coloane. Faceți clic pe „Adaugă coloană” pentru a începe.',
         'no_rows' => 'Nu există încă rânduri. Faceți clic pe „Adaugă rând” pentru a adăuga date.',
+        'preview' => 'Previzualizare',
+        'add_first_column' => 'Adăugați mai întâi cel puțin o coloană.',
     ],
 
     'headers' => [

@@ -38,6 +38,8 @@ return [
         'select_header' => 'Välj kolumnrubrik',
         'no_columns' => 'Inga kolumner ännu. Klicka på "Lägg till kolumn" för att börja.',
         'no_rows' => 'Inga rader ännu. Klicka på "Lägg till rad" för att lägga till data.',
+        'preview' => 'Förhandsgranskning',
+        'add_first_column' => 'Lägg till minst en kolumn först.',
     ],
 
     'headers' => [
