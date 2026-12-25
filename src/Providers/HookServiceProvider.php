@@ -15,6 +15,9 @@ class HookServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if (! is_plugin_active('ecommerce')) {
+            return;
+        }
 
         add_action(BASE_ACTION_META_BOXES, function ($context, $object): void {
             if (get_class($object) === Product::class && $context === 'advanced') {
